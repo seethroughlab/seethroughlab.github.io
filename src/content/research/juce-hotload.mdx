@@ -1,0 +1,16 @@
+---
+title: juce-hotload
+slug: juce-hotload
+subtitle: Hear every build of your audio plugin seconds after you make it
+status: active
+githubUrl: https://github.com/seethroughlab/juce-hotload
+coverImage: /images/research/juce-hotload/cover.jpg
+---
+
+juce-hotload is a hot-reload host for audio plugin development. Open your project once, and every build is picked up, loaded and played while it keeps running, with its settings carried over, so you hear each change seconds after you build. It's for people writing VST3 or CLAP plugins with JUCE and CMake, on macOS and Windows. [Xenokit](/research/xenokit) was built with it, and it's free and MIT-licensed. juce-hotload is an independent community project, not affiliated with or endorsed by JUCE or Raw Material Software.
+
+Every build loads in a helper process of its own, so a crash in your plugin never takes the app down, and plugin code is never unloaded in place. Swaps are seamless: the new build gets the old one's state, crossfades in over 30 ms, and any notes being held are played again on it. Audio passes through shared memory one block at a time against a deadline; a late block plays as silence instead of stalling everything, and late blocks are counted on screen. It loads a copy of each build, so the build folder is never locked or cached, and it finds your plugin by asking CMake itself, through CMake's File API, rather than scanning for files.
+
+While it plays, you can put installed effects after your plugin from a browser of everything on your machine (read in throwaway processes, so a plugin that crashes on load can't hurt it), play from a MIDI keyboard, choose from a library of 420 MIDI patterns by instrument and genre or drop in your own .mid files, and save the last five minutes of what you heard. The Mac window is a small immediate-mode interface drawn natively, with no web view, and everything in it is also a typed command with JSON output, so scripts and other tools can drive it.
+
+Version 0.1.0 is out now: a signed, notarized disk image for macOS 14.4 or later (Apple silicon and Intel) and a zip for 64-bit Windows 10 or later, on the [releases page](https://github.com/seethroughlab/juce-hotload/releases/tag/v0.1.0). Audio input for effects, controllers beyond notes, Projucer projects, Audio Units and Linux are still to come.

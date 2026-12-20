@@ -98,13 +98,17 @@ const formats = ['VST3', 'AU', 'CLAP', 'Standalone'];
     {/* Hero */}
     <section class="grid gap-10 lg:grid-cols-[1fr_minmax(0,30rem)] items-center mb-24">
       <div>
-        <p class="xk-pixel text-xs tracking-[0.3em] text-[var(--xk-mint)] mb-6">COMING SOON · FREE · MAC AND WINDOWS</p>
+        <p class="xk-pixel text-xs tracking-[0.3em] text-[var(--xk-mint)] mb-6">0.9 BETA · FREE · MAC AND WINDOWS</p>
         <h1 class="xk-pixel text-5xl md:text-7xl mb-6 xk-glow">XENOKIT</h1>
         <p class="text-2xl md:text-3xl font-serif leading-snug mb-6">Drum kits nobody has heard before.</p>
         <p class="text-lg text-[#aaa] max-w-xl mb-8">
           Describe the kit you want, a sentence is enough, and Claude designs it, sound by sound. Xenokit then plays it
           in your music software like any drum instrument, live, with every hit a little different.
         </p>
+        <div class="flex flex-wrap items-center gap-4 mb-8">
+          <a href="#download" class="xk-button">DOWNLOAD</a>
+          <a href="/xenokit/manual" class="xk-pixel text-xs tracking-[0.2em] text-[#aaa] hover:text-[var(--xk-mint)]">MANUAL &rarr;</a>
+        </div>
         <ul class="flex flex-wrap gap-2" aria-label="Formats">
           {formats.map((f) => <li class="xk-chip">{f}</li>)}
         </ul>
@@ -273,10 +277,23 @@ const formats = ['VST3', 'AU', 'CLAP', 'Standalone'];
       </div>
     </section>
 
-    <section class="xk-soon mb-8 text-center">
-      <p class="xk-pixel text-2xl md:text-3xl mb-3 xk-glow">COMING SOON</p>
-      <p class="text-[#aaa]">Xenokit will be free, for Mac and Windows.</p>
-      <p class="mt-4"><a href="/xenokit/manual" class="xk-pixel text-xs tracking-[0.3em] text-[var(--xk-mint)] hover:underline">READ THE MANUAL &rarr;</a></p>
+    <section id="download" class="xk-soon mb-8" aria-labelledby="dl">
+      <h2 id="dl" class="xk-pixel text-2xl md:text-3xl mb-3 xk-glow text-center">DOWNLOAD</h2>
+      <p class="text-[#aaa] text-center mb-10">Xenokit 0.9 beta, free. Plugins, the app, five kits and kit-making with Claude, in one installer.</p>
+      <div class="grid gap-6 md:grid-cols-2 max-w-4xl mx-auto">
+        <div class="xk-card p-6">
+          <h3 class="xk-pixel text-lg mb-1">MAC</h3>
+          <p class="text-sm text-text-muted mb-5">macOS 12 or later, Apple silicon or Intel. VST3, AU, CLAP and the app. Signed and notarized. 111 MB.</p>
+          <a class="xk-button" href="https://d13tobysqmg65w.cloudfront.net/downloads/xenokit/0.9.0/Xenokit-0.9.0.pkg" download>DOWNLOAD FOR MAC</a>
+        </div>
+        <div class="xk-card p-6">
+          <h3 class="xk-pixel text-lg mb-1">WINDOWS</h3>
+          <p class="text-sm text-text-muted mb-5">64-bit Windows. VST3, CLAP and the app. 49 MB.</p>
+          <a class="xk-button" href="https://d13tobysqmg65w.cloudfront.net/downloads/xenokit/0.9.0/Xenokit-0.9.0-setup.exe" download>DOWNLOAD FOR WINDOWS</a>
+          <p class="text-xs text-text-muted mt-4">The beta's Windows installer isn't code-signed yet, so Windows may say it protected your PC. Click <em>More info</em>, then <em>Run anyway</em>.</p>
+        </div>
+      </div>
+      <p class="text-sm text-text-muted text-center mt-8">To make kits you need the Claude desktop app or Claude Code. New to Xenokit? <a href="/xenokit/manual" class="text-[var(--xk-mint)] hover:underline">Read the manual</a>.</p>
     </section>
   </article>
 </Base>
@@ -329,6 +346,8 @@ const formats = ['VST3', 'AU', 'CLAP', 'Standalone'];
   .xk-list li { color: #aaa; padding-left: 1.1rem; position: relative; margin-bottom: 0.5rem; }
   .xk-list li::before { content: '■'; position: absolute; left: 0; color: var(--xk-mint); font-size: 0.55rem; top: 0.45rem; }
   .xk-soon { border-top: 1px solid #1d1d1d; padding-top: 4rem; }
+  .xk-button { display: inline-block; font-family: 'Silkscreen', monospace; font-size: 0.8rem; letter-spacing: 0.12em; background: var(--xk-mint); color: #000; padding: 0.75rem 1.4rem; }
+  .xk-button:hover { background: #fff; }
   @media (max-width: 480px) { .xk-details dl div { grid-template-columns: 1fr; gap: 0.1rem; } }
 </style>
 

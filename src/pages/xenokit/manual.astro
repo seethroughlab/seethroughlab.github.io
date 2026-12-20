@@ -31,17 +31,17 @@ const sections = [
       <div class="xkm-body max-w-3xl">
         <section id="install">
           <h2>Install</h2>
-          <p>You need macOS 12 or later (Apple silicon or Intel), or 64-bit Windows.</p>
+          <p>You need macOS 12 or later (Apple silicon or Intel), or 64-bit Windows 10 or later.</p>
           <p><strong>Mac:</strong> open the .pkg and follow the steps. It puts the VST3, Audio Unit and CLAP plugins in
             /Library/Audio/Plug-Ins, the Xenokit app in Applications &gt; Xenokit, the five kits that come with it in
             /Library/Application Support/Xenokit/Kits, and the kit-making server beside them. Choose
             <em>Customize</em> to leave any part out.</p>
           <p><strong>Windows:</strong> run the setup program. It puts the VST3 in Common Files\VST3, the CLAP in Common
-            Files\CLAP, the app in Program Files\Xenokit with Start menu shortcuts, and the kits in
-            ProgramData\Xenokit\Kits.</p>
-          <p>Then rescan plugins in your DAW if it doesn't find Xenokit by itself. It's an instrument, under See Through
-            Lab.</p>
-          <p>At the end, the installer gets kit-making ready: it downloads a private copy of Python and the packages
+            Files\CLAP, the app and the kit-making server in Program Files\Xenokit with Start menu shortcuts, and the
+            kits in ProgramData\Xenokit\Kits.</p>
+          <p>Then rescan plugins in your DAW if it doesn't find Xenokit by itself. It's an instrument, made by
+            seethroughlab.</p>
+          <p>At the end, if you kept <em>Kit-making with Claude</em>, the installer gets it ready: it downloads a private copy of Python and the packages
             the server needs, about 70 MB, into your user folder. If you're offline it does that the first time you
             make a kit instead, which takes about half a minute.</p>
         </section>
@@ -53,8 +53,8 @@ const sections = [
           <h3>Connect Claude</h3>
           <ul>
             <li><strong>Claude desktop app:</strong> if Claude asked during the install whether to add Xenokit, say yes.
-              If it didn't, open <em>Add Xenokit to Claude</em> (Applications &gt; Xenokit on a Mac, the Start menu on
-              Windows) and Claude will ask.</li>
+              On Windows that's a checkbox on the installer's last page. If you missed it, open <em>Add Xenokit to
+              Claude</em> (Applications &gt; Xenokit on a Mac, the Start menu on Windows) and Claude will ask.</li>
             <li><strong>Claude Code:</strong> run the one-line command in <em>Claude Code setup.txt</em>, beside the
               app, in a terminal. Then start a new Claude Code session.</li>
           </ul>
@@ -65,49 +65,61 @@ const sections = [
               <blockquote>Make me a Xenokit kit: drums from a ship's engine room, a kick like a pressure door sealing,
                 a snare of steam and rivets, hats of ticking gauges, and low toms like struck pipes.</blockquote>
             </li>
-            <li>Claude asks how strange it should be (the <a href="#xeno">Xeno level</a>), unless you've said. Then it
-              designs the eight pads one by one. That takes a few minutes.</li>
+            <li>Claude asks how strange it should be (the <a href="#xeno">Xeno level</a>), unless you've said; if you
+              don't mind, it goes with 6. Then it designs the pads one by one, up to eight. That takes a few
+              minutes.</li>
             <li>The kit appears in the Xenokit window you have open. Play it, and tell Claude what you hear: "the kick
               needs more low end", "make the hats shorter", "the snare should sound wetter".</li>
             <li>When you're happy, ask Claude to save it. It goes into your library, and Xenokit lists it with the
               others.</li>
           </ol>
-          <p>To build from recordings, tell Claude where they are ("use the field recordings in my Music folder") or
-            ask it to find some; it uses only what you point it at or sounds it can tell you the licence of.</p>
+          <p>To build from recordings, tell Claude where they are ("use the field recordings in my Music folder"), or
+            ask it to look for some: it searches your own Music, Samples, Sounds and Splice folders, not the web. Only use
+            recordings you have the right to use.</p>
         </section>
 
         <section id="play">
           <h2>Play it</h2>
-          <p>Each kit has eight pads on the General MIDI drum notes (the kick on note 36, the snare on 38, and so on), so
-            a drum pattern you already have plays any kit. Click a pad, press the keys 1 to 8, or play it from
+          <p>A kit has up to eight pads on the General MIDI drum notes (the kick on note 36, the snare on 38, and so on),
+            so a drum pattern you already have plays any kit. A drum note the kit has no pad for plays the nearest kind
+            of pad it does have. Click a pad (higher on the pad plays harder), press the keys 1 to 8, or play it from
             your DAW or a MIDI controller.</p>
-          <p>How hard you hit matters: a pad has up to four layers for different strengths, so a soft note is a
-            different sound, not only a quieter one. Each layer has several takes, and Xenokit never plays the same take
-            twice in a row, so no two hits are quite the same.</p>
-          <p><strong>PREV</strong> and <strong>NEXT</strong> step through your kits: the five that come with Xenokit
-            first, then your own.</p>
+          <p>How hard you hit matters: Claude renders each pad at several strengths (four, unless it chooses
+            otherwise), so a soft note is a different sound, not only a quieter one. Each strength usually has several
+            takes, and Xenokit doesn't play the same take twice in a row, so no two hits are quite the same. Pads in a
+            choke group cut each other off, the way a closed hi-hat stops an open one.</p>
+          <p><strong>&lsaquo; PREV</strong> and <strong>NEXT &rsaquo;</strong> step through your kits: the five that
+            come with Xenokit first, from least to most strange, then your own by name. You can also drop a .xenokit
+            file, a kit.json or a kit folder onto the window to open it.</p>
         </section>
 
         <section id="controls">
           <h2>The controls</h2>
-          <p>Click a pad to choose it; the controls below the pads are that pad's. Drag a control to change it,
-            double-click to reset it. Every control is a plugin parameter, so your DAW can automate it.</p>
+          <p>Click a pad to choose it; the controls below the pads are that pad's. Drag a control to change it (hold
+            Shift for fine moves) and double-click it to reset it. Every control is a plugin parameter, so your DAW can
+            automate it; there it's named like "Pad 1 tune".</p>
           <dl>
             <div><dt>TUNE</dt><dd>Pitch, up or down 24 semitones.</dd></div>
             <div><dt>DECAY</dt><dd>How long the pad rings, from a quarter to four times as long.</dd></div>
-            <div><dt>SWEEP</dt><dd>How far its pitch moves, if it moves (a kick's drop, a tom's bend).</dd></div>
+            <div><dt>SWEEP</dt><dd>How far its pitch moves, if it moves (a kick's drop, a tom's bend). It acts only on
+              pads built from Xenokit's own drum voices; on pads Claude renders, which includes every kit that comes
+              with Xenokit, it does nothing.</dd></div>
             <div><dt>TONE</dt><dd>Darker to the left, thinner and brighter to the right.</dd></div>
-            <div><dt>BODY</dt><dd>Less or more of the pad's body against its attack.</dd></div>
+            <div><dt>BODY</dt><dd>Less or more of the pad's body against its attack. Like SWEEP, it needs a pad built
+              from several voices, so on rendered pads it does nothing.</dd></div>
             <div><dt>DRIVE</dt><dd>Saturation.</dd></div>
             <div><dt>CRUSH</dt><dd>Fewer bits and a lower sample rate.</dd></div>
             <div><dt>PAN, LEVEL</dt><dd>Where it sits, and how loud.</dd></div>
             <div><dt>ALIEN</dt><dd>Pushes the pad away from itself: frequency shifting, tuned combs, pitch scatter and,
               further up, ring modulation, without its level jumping much.</dd></div>
-            <div><dt>KIT ALIEN</dt><dd>The same for every pad at once. Automate it for a kit that mutates as the track
-              goes on.</dd></div>
-            <div><dt>LFO 1, LFO 2</dt><dd>Two tempo-synced LFOs per pad. Choose what each moves, its rate, its shape and
-              its depth.</dd></div>
+            <div><dt>KIT ALIEN</dt><dd>The same for every pad at once, added on top of each pad's own ALIEN. Automate it
+              for a kit that mutates as the track goes on. In your DAW it's "Alien (whole kit)".</dd></div>
+            <div><dt>LFO 1, LFO 2</dt><dd>Two tempo-synced LFOs per pad. Click to choose what each moves (any control,
+              ALIEN included), its rate (1/16 to 4 bars) and its shape (sine, triangle, rise, fall, square, random), and
+              drag its depth, which goes either way. With your DAW stopped they keep running on their own clock.</dd></div>
           </dl>
+          <p>The kit's overall volume is the <em>Master</em> parameter (&minus;24 to +6 dB, &minus;6 dB to start). It
+            has no control on screen; set it from your DAW.</p>
         </section>
 
         <section id="kits">
@@ -115,10 +127,11 @@ const sections = [
           <p>Your kits are in your library: ~/Library/Application Support/Xenokit/Kits on a Mac,
             %APPDATA%\Xenokit\Kits on Windows. Each kit is a folder with its sounds, its settings and the program
             Claude wrote for each pad.</p>
-          <p><strong>SHARE</strong> saves the kit you're playing as a .xenokit file to send to someone.
-            <strong>OPEN</strong> opens a .xenokit file (it's added to your library) or a kit.json. A .xenokit holds
-            only sounds and settings, nothing that runs, so a kit someone sends you is safe to open, and they don't
-            need Claude to play it.</p>
+          <p><strong>SHARE</strong> saves the kit you're playing as a .xenokit file (on your Desktop unless you choose
+            somewhere else) to send to someone; Claude can make one too. <strong>OPEN</strong> opens a .xenokit file,
+            which is added to your library, or a kit.json, which plays from where it is. A .xenokit holds the kit's
+            sounds, its settings and the programs that made them, as text. Xenokit only plays the sounds and never
+            runs the programs, so a kit someone sends you is safe to open, and you don't need Claude to play it.</p>
           <p>Your DAW project remembers which kit each Xenokit used. Open the project on another computer and Xenokit
             finds the kit in that computer's library, or tells you to open its .xenokit.</p>
         </section>
@@ -127,7 +140,8 @@ const sections = [
           <h2>Separate outputs</h2>
           <p>Xenokit plays through one stereo output unless you ask for more. To mix pads on their own tracks, turn on
             its extra outputs (Out 2 to Out 9) in your DAW, then choose a pad and click <strong>TO MAIN</strong> to send
-            it to one of them. A pad sent to an output your DAW has off plays through the main output instead.</p>
+            it to one of them (the button then reads TO OUT 3, and so on). A pad sent to an output your DAW has off
+            plays through the main output instead, and the button says so.</p>
         </section>
 
         <section id="xeno">
@@ -146,9 +160,10 @@ const sections = [
         <section id="safety">
           <h2>What the sound programs can do</h2>
           <p>Each pad's sound comes from a short program Claude writes, and it runs on your computer, so it runs behind
-            the operating system's own wall. On a Mac it runs in a sandbox that can't write outside its own folder or
-            reach the network. On Windows it runs in an AppContainer with no network and no access to your files,
-            inside a job that limits its memory and stops it when it's done.</p>
+            the operating system's own wall. On a Mac it runs in a sandbox with no network that can write only to its
+            own folder and the temporary folder. On Windows it runs in an AppContainer with no network and no access to
+            your files, inside a job that limits its memory to 2 GB and stops it when it's done. The programs run only
+            while Claude makes a kit; playing a kit runs none.</p>
         </section>
 
         <section id="trouble">
@@ -160,10 +175,10 @@ const sections = [
               Xenokit. In Claude Code, run the setup command again and start a new session.</dd></div>
             <div><dt>The first kit is slow to start</dt><dd>The first time, kit-making downloads its own Python (about
               70 MB). After that it starts in seconds.</dd></div>
-            <div><dt>"Kit isn't on this computer"</dt><dd>The project used a kit that isn't in this library. Open the
-              kit's .xenokit file (ask whoever made it).</dd></div>
-            <div><dt>"Update Xenokit"</dt><dd>The kit was made with a newer version. Download the latest from
-              <a href="/xenokit">seethroughlab.com/xenokit</a>.</dd></div>
+            <div><dt>"Isn't on this computer; open its .xenokit file"</dt><dd>The project used a kit that isn't in this
+              library. Open the kit's .xenokit file (ask whoever made it).</dd></div>
+            <div><dt>"This kit needs a newer Xenokit"</dt><dd>The kit was made with a newer version. Download the latest
+              from <a href="/xenokit">seethroughlab.com/xenokit</a>.</dd></div>
           </dl>
         </section>
 
@@ -172,7 +187,13 @@ const sections = [
           <p><strong>Windows:</strong> Settings &gt; Apps &gt; Xenokit &gt; Uninstall.</p>
           <p><strong>Mac:</strong> delete Xenokit.vst3, Xenokit.component and Xenokit.clap from the VST3, Components and
             CLAP folders in /Library/Audio/Plug-Ins; the Xenokit folder in Applications; and the Xenokit folder in
-            /Library/Application Support. In the Claude app, remove the extension in Settings &gt; Extensions.</p>
+            /Library/Application Support. To forget the installer's records too, run <code>pkgutil --pkgs | grep
+            com.seethroughlab.xenokit</code> in Terminal and <code>sudo pkgutil --forget</code> each one.</p>
+          <p><strong>Claude:</strong> in the Claude app, remove the extension in Settings &gt; Extensions. In Claude
+            Code, run <code>claude mcp remove xenokit</code>.</p>
+          <p>The Python that kit-making downloaded is kept by uv, the tool that fetched it, in your user folder
+            (~/.local/share/uv and ~/.cache/uv on a Mac, uv in %APPDATA% and %LOCALAPPDATA% on Windows). If you
+            don't use uv for anything else, you can delete those folders.</p>
           <p>Either way your own kits stay in your library until you delete them.</p>
         </section>
       </div>
@@ -194,6 +215,7 @@ const sections = [
   .xkm-body p, .xkm-body li, .xkm-body dd { color: #bbb; line-height: 1.7; }
   .xkm-body p { margin-bottom: 0.9rem; }
   .xkm-body strong { color: #fff; }
+  .xkm-body code { font-size: 0.85em; color: #eee; background: #111; padding: 0.1em 0.35em; border-radius: 3px; }
   .xkm-body a { color: var(--xk-mint); text-decoration: underline; text-underline-offset: 3px; }
   .xkm-body ul, .xkm-body ol { margin: 0 0 1rem 1.2rem; display: grid; gap: 0.5rem; }
   .xkm-body ul { list-style: square; } .xkm-body ol { list-style: decimal; }

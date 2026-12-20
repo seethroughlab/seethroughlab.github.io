@@ -3,7 +3,7 @@ import Base from '../../layouts/Base.astro';
 import ResearchCard from '../../components/ResearchCard.astro';
 import { getCollection } from 'astro:content';
 
-// Things anyone can install today are under Products (/products).
+// Things anyone can install or play today are under Products (/products).
 const research = await getCollection('research', (e) => !e.data.product);
 
 // Sort by status (active → experiment → archived), then alphabetical

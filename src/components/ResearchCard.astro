@@ -6,9 +6,10 @@ interface Props {
   status: 'active' | 'archived' | 'experiment';
   coverImage: string;
   pageUrl?: string;
+  product?: string; // shown in place of the status: how to get it
 }
 
-const { title, slug, subtitle, status, coverImage, pageUrl } = Astro.props;
+const { title, slug, subtitle, status, coverImage, pageUrl, product } = Astro.props;
 
 const statusStyles: Record<string, string> = {
   active: 'border-emerald-800 text-emerald-500',
@@ -42,9 +43,15 @@ const statusStyles: Record<string, string> = {
           {title}
         </h3>
       )}
-      <span class={`text-xs uppercase tracking-wider rounded-full border px-3 py-1 ${statusStyles[status]}`}>
-        {status}
-      </span>
+      {product ? (
+        <span class="text-xs uppercase tracking-wider rounded-full border border-sky-800 text-sky-400 px-3 py-1 whitespace-nowrap">
+          {product}
+        </span>
+      ) : (
+        <span class={`text-xs uppercase tracking-wider rounded-full border px-3 py-1 ${statusStyles[status]}`}>
+          {status}
+        </span>
+      )}
     </div>
     {subtitle && (
       <p class="text-text-muted text-sm">{subtitle}</p>

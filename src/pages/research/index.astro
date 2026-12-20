@@ -3,7 +3,8 @@ import Base from '../../layouts/Base.astro';
 import ResearchCard from '../../components/ResearchCard.astro';
 import { getCollection } from 'astro:content';
 
-const research = await getCollection('research');
+// Things anyone can install today are under Products (/products).
+const research = await getCollection('research', (e) => !e.data.product);
 
 // Sort by status (active → experiment → archived), then alphabetical
 const statusOrder: Record<string, number> = { active: 0, experiment: 1, archived: 2 };
@@ -18,7 +19,7 @@ research.sort((a, b) => {
   <div class="py-12">
     <div class="mb-12">
       <h1 class="font-serif text-4xl md:text-5xl mb-4">Research</h1>
-      <p class="text-text-muted text-lg">Ongoing projects, tools, and experiments.</p>
+      <p class="text-text-muted text-lg">Ongoing projects, tools, and experiments. Ready to use? See <a href="/products" class="underline hover:text-text-primary">Products</a>.</p>
     </div>
 
     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

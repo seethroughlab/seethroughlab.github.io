@@ -1,0 +1,231 @@
+---
+import Base from '../layouts/Base.astro';
+import VideoPlayer from '../components/VideoPlayer.astro';
+
+// See Through Lab's page for Antiphon Studio. antiphon.studio stays the product's home (download, manual,
+// updates); this page says what it is and sends people there. Colours and the wordmark follow Antiphon's identity
+// (antiphon repo, docs/identity.md). Screenshots are copies of antiphon.studio's, in public/antiphon/.
+const home = 'https://antiphon.studio';
+const video = 'https://d13tobysqmg65w.cloudfront.net/videos/antiphon/v3/index.m3u8';
+const formats = ['VST3', 'CLAP', 'Audio Unit'];
+const features = [
+  ['Your plugins, not ours', 'Antiphon tries every VST3, CLAP and Audio Unit plugin you own and finds what Claude can control in each. No plugins? It starts on the sounds every Mac has and fetches free instruments for you.'],
+  ['Options, heard in place', 'Every part arrives as two or three takes. Click one to hear it in place while the song plays, or hear them on a private page on your phone. Pick one, or say what to change.'],
+  ['Notes, not generated audio', 'Claude writes notes for your instruments to play, never audio. Open any take in the piano roll and change it yourself, or ask Claude to.'],
+  ['Record into it', 'Play your guitar through the song’s own effects, or sing against a guide in your headphones. Sing a line in and it comes back as notes.'],
+  ['It learns what you like', 'Your picks become lessons about your taste, each with the song it came from. They stay on your Mac and never shape anyone else’s music.'],
+  ['All the way to a finished track', 'Sections, arrangement, mixing and mastering to a target loudness, then audio, stems or MIDI. The song saves itself as you go.'],
+];
+---
+
+<Base
+  title="Antiphon Studio | See Through Lab"
+  description="Antiphon Studio is a songwriting app for Mac: you describe the song, Claude drafts the parts on your own instruments, and you listen and choose. Free beta."
+  ogImage="/antiphon/song.jpg"
+>
+  <article class="ap py-12">
+    {/* Hero */}
+    <section class="grid gap-10 lg:grid-cols-[1fr_minmax(0,34rem)] items-center mb-24">
+      <div>
+        <p class="ap-mono text-xs tracking-[0.25em] text-[var(--ap-call)] mb-6">AVAILABLE NOW · FREE BETA · MAC</p>
+        <h1 class="ap-mark text-5xl md:text-7xl mb-6">antiphon<span class="ap-cursor" aria-hidden="true"></span></h1>
+        <p class="text-2xl md:text-3xl font-serif leading-snug mb-6">Write songs with Claude, on your own instruments.</p>
+        <p class="text-lg text-[#aaa] max-w-xl mb-8">
+          A lightweight DAW where the conversation comes first. You describe the song, Claude drafts the parts, and
+          you listen and choose. An antiphon is a call and response, and that’s how a song gets made here.
+        </p>
+        <a class="ap-button" href={home}>
+          <b>Download at antiphon.studio</b>
+          <span>Free beta · macOS 13+ · Apple silicon</span>
+        </a>
+        <ul class="flex flex-wrap gap-2 mt-8" aria-label="Plugin formats">
+          {formats.map((f) => <li class="ap-chip">{f}</li>)}
+        </ul>
+      </div>
+      <figure>
+        <img class="ap-shot" src="/antiphon/song.jpg" width="1600" height="1031" alt="Antiphon's song window: a song's parts in rows by section, with two takes of a part offered as a choice." />
+      </figure>
+    </section>
+
+    {/* Video */}
+    <section class="mb-24" aria-label="Antiphon in use">
+      <VideoPlayer src={video} poster={video.replace('index.m3u8', 'poster.jpg')} />
+    </section>
+
+    {/* How it works */}
+    <section class="mb-24" aria-labelledby="how">
+      <h2 id="how" class="font-serif text-3xl md:text-4xl mb-10">How it works</h2>
+      <ol class="grid gap-6 md:grid-cols-3 ap-steps">
+        <li>
+          <span class="ap-mono ap-num">1</span>
+          <h3 class="font-serif text-2xl mb-2">Describe it</h3>
+          <p>Tell Claude, in Claude Code, the song you want: a mood, an artist you love, a tempo, a memory.</p>
+        </li>
+        <li>
+          <span class="ap-mono ap-num">2</span>
+          <h3 class="font-serif text-2xl mb-2">Claude drafts it</h3>
+          <p>Chords, bass, drums, a lead, written note by note and played on the plugins you already own, with your own samples where they fit.</p>
+        </li>
+        <li>
+          <span class="ap-mono ap-num">3</span>
+          <h3 class="font-serif text-2xl mb-2">You choose</h3>
+          <p>Hear the options in the song, at the Mac or on your phone, and keep one, ask for another, or say neither. Only your choices change the song.</p>
+        </li>
+      </ol>
+    </section>
+
+    {/* Features */}
+    <section class="mb-24 grid gap-12 lg:grid-cols-[minmax(0,18rem)_1fr] items-start" aria-labelledby="what">
+      <figure>
+        <img class="ap-shot" src="/antiphon/phone.jpg" width="901" height="1950" loading="lazy" alt="The private audition page on a phone: options for a part, each with a play button, and a Send button for the picks." />
+        <figcaption class="text-sm text-text-muted mt-3">Away from the Mac, the options are on a private page that plays on your phone.</figcaption>
+      </figure>
+      <div>
+        <h2 id="what" class="font-serif text-3xl md:text-4xl mb-10">What’s in it</h2>
+        <div class="grid gap-x-10 gap-y-8 md:grid-cols-2 ap-features">
+          {features.map(([h, p]) => (
+            <div><h3>{h}</h3><p>{p}</p></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    {/* Proof */}
+    <section class="mb-24 grid gap-10 md:grid-cols-2 items-center" aria-labelledby="made">
+      <a href={`${home}/service-will-resume`}>
+        <img class="ap-shot" src="/antiphon/service-will-resume.jpg" width="1280" height="720" loading="lazy" alt="A frame from the video for Service Will Resume: a neon tunnel of cyan frames and pink rails over dark water." />
+      </a>
+      <div>
+        <h2 id="made" class="font-serif text-3xl md:text-4xl mb-4">Made in it</h2>
+        <p class="text-[#aaa] mb-4">
+          <a class="underline hover:text-white" href={`${home}/service-will-resume`}>Service Will Resume</a>, taken
+          apart: its stems to mute and solo, its video and the code that draws it, and the trail of what was asked and
+          chosen along the way. 44 questions, 145 options heard, and no generated audio.
+        </p>
+        <p class="text-[#aaa]">
+          And a whole album written in it:
+          <a class="underline hover:text-white" href="https://jeffcrouse.bandcamp.com/album/proof-without-words">Proof Without Words</a>.
+        </p>
+      </div>
+    </section>
+
+    {/* Requirements */}
+    <section class="mb-24 grid gap-10 md:grid-cols-2" aria-labelledby="needs">
+      <div>
+        <h2 class="font-serif text-2xl mb-4">Yours stays yours</h2>
+        <p class="text-[#aaa]">
+          Your studio, samples, taste and songs stay on your Mac, in plain folders. Under the hood it is a C++ audio
+          engine that hosts your plugins and renders deterministically, connected to Claude over MCP.
+        </p>
+      </div>
+      <div>
+        <h2 id="needs" class="font-serif text-2xl mb-4">What you need</h2>
+        <ul class="ap-list">
+          <li>A Mac with Apple silicon, on macOS 13 or later</li>
+          <li><a class="underline hover:text-white" href="https://claude.com/claude-code">Claude Code</a> with a Claude Pro or Max plan</li>
+          <li>Your own plugins if you have them; none are required</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="text-center mb-8">
+      <p class="font-serif text-3xl md:text-4xl mb-6">Free during the beta.</p>
+      <a class="ap-button" href={home}>
+        <b>Download at antiphon.studio</b>
+        <span>The manual, updates and the beta live there too</span>
+      </a>
+    </section>
+  </article>
+</Base>
+
+<style is:global>
+  .ap {
+    --ap-call: #f0a130;
+    --ap-answer: #5a8cd9;
+    --ap-raised: #191c20;
+    --ap-border: #38404b;
+  }
+  .ap-mono,
+  .ap-mark {
+    font-family: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  }
+  .ap-mark {
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .ap-cursor {
+    display: inline-block;
+    width: 0.55em;
+    height: 0.8em;
+    margin-left: 0.08em;
+    background: var(--ap-call);
+    vertical-align: -0.04em;
+  }
+  .ap-button {
+    display: inline-flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    padding: 0.9rem 1.4rem;
+    border-radius: 0.6rem;
+    background: var(--ap-call);
+    color: #121214;
+    transition: filter 0.2s;
+  }
+  .ap-button:hover { filter: brightness(1.1); }
+  .ap-button b { font-size: 1.1rem; }
+  .ap-button span { font-size: 0.8rem; opacity: 0.75; }
+  .ap-chip {
+    font-size: 0.75rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.8rem;
+    border: 1px solid var(--ap-border);
+    border-radius: 999px;
+    color: #aaa;
+  }
+  .ap-shot {
+    width: 100%;
+    height: auto;
+    border-radius: 0.6rem;
+    border: 1px solid var(--ap-border);
+  }
+  .ap-steps li {
+    background: var(--ap-raised);
+    border: 1px solid var(--ap-border);
+    border-radius: 0.6rem;
+    padding: 1.5rem;
+    color: #aaa;
+  }
+  .ap-steps h3 { color: #fff; }
+  .ap-num {
+    display: block;
+    color: var(--ap-answer);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+  .ap-features h3 {
+    color: #fff;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+    padding-left: 0.75rem;
+    border-left: 3px solid var(--ap-call);
+  }
+  .ap-features p { color: #aaa; }
+  .ap-list li {
+    color: #aaa;
+    padding-left: 1.2rem;
+    position: relative;
+    margin-bottom: 0.5rem;
+  }
+  .ap-list li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.55em;
+    width: 0.5rem;
+    height: 0.5rem;
+    background: var(--ap-answer);
+  }
+</style>

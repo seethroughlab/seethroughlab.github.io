@@ -43,6 +43,7 @@ const research = defineCollection({
     appStoreUrl: z.string().default(''),
     betaUrl: z.string().default(''),
     pageUrl: z.string().default(''), // a page of its own (e.g. /xenokit): the card links there, /research/<slug> redirects
+    product: z.string().default(''), // set (how to get it, e.g. 'Free beta · Mac') when anyone can install it today: listed under Products, not Research
     instagramPosts: z.array(z.string()).default([]),
     videos: z.array(z.string()).default([]),
     credits: z.array(

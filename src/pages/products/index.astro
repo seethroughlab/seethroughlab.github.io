@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import ResearchCard from '../../components/ResearchCard.astro';
+import { getCollection } from 'astro:content';
+
+// Products: what anyone can install today (an entry with `product` set). Everything else is under Research.
+const products = await getCollection('research', (e) => !!e.data.product);
+products.sort((a, b) => a.data.title.localeCompare(b.data.title));
+---
+
+<Base title="Products | See Through Lab" description="Apps and tools from See Through Lab that you can download and use today.">
+  <div class="py-12">
+    <div class="mb-12">
+      <h1 class="font-serif text-4xl md:text-5xl mb-4">Products</h1>
+      <p class="text-text-muted text-lg">Apps and tools you can download and use today. Work in progress is under <a href="/research" class="underline hover:text-text-primary">Research</a>.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {products.map((entry) => (
+        <ResearchCard
+          title={entry.data.title}
+          slug={entry.data.slug}
+          subtitle={entry.data.subtitle}
+          status={entry.data.status}
+          coverImage={entry.data.coverImage}
+          pageUrl={entry.data.pageUrl}
+          product={entry.data.product}
+        />
+      ))}
+    </div>
+  </div>
+</Base>

@@ -3,12 +3,13 @@ title: Xenokit
 slug: xenokit
 subtitle: Generative sci-fi drums, designed by Claude and played live
 status: active
+pageUrl: /xenokit
 coverImage: /images/research/xenokit/cover.jpg
 ---
 
 Xenokit is a drum plugin for kits nobody has heard before. Describe the kit you want ("a kick like a hatch slamming, a snare of torn plating, hats made of static") and Claude designs it, writing a small sound program for each of its eight pads. Xenokit then plays the kit live like any drum instrument: velocity, tuning and decay respond as you play, and no two hits are quite the same. It's made for producers and sound designers working in out-there electronic, IDM and sci-fi sound, who want something other than another sample pack. It runs as a VST3, AU and CLAP plugin and as a standalone app, on Mac and Windows.
 
-Kit-making happens over MCP (Model Context Protocol). For each pad, Claude writes a short Python program using a DSP toolkit of physical models (membranes, tubes, bottles), spectral freezes, smears and morphs, chaos oscillators, glottal and vowel sources, and recorded sounds. Claude can't hear, so the server renders several takes per velocity, measures each one, and draws spectrograms for Claude to check its own work. A "far out" setting from 0 to 10 says how far a kit may stray: 0 to 2 is a traditional kit made well, 9 to 10 is nothing like a drum. Notes always follow General MIDI, so any drum pattern plays any kit. Finished kits are small files that can be shared, and Claude can load one straight into an open plugin window to audition it.
+Kit-making happens over MCP (Model Context Protocol). For each pad, Claude writes a short Python program using a DSP toolkit of physical models (membranes, tubes, bottles), spectral freezes, smears and morphs, chaos oscillators, glottal and vowel sources, and recorded sounds. Claude can't hear, so the server renders several takes per velocity, measures each one, and draws spectrograms for Claude to check its own work. A Xeno level from 0 to 10 says how far a kit may stray: 0 to 2 is a traditional kit made well, 9 to 10 is nothing like a drum. Notes always follow General MIDI, so any drum pattern plays any kit. Finished kits are small files that can be shared, and Claude can load one straight into an open plugin window to audition it.
 
 Because those pad programs are AI-written code running on your own machine, they run behind the operating system's own wall: a sandbox on macOS, and on Windows an AppContainer with no network and no access to your files, inside a job object that caps memory and stops anything that runs too long.
 

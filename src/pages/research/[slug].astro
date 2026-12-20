@@ -15,7 +15,7 @@ export async function getStaticPaths() {
 }
 
 const { entry } = Astro.props;
-const { title, subtitle, status, coverImage, githubUrl, labUrl, videoSrc, videoAspect, heroViewer, appStoreUrl, betaUrl, instagramPosts, videos, credits } = entry.data;
+const { pageUrl, title, subtitle, status, coverImage, githubUrl, labUrl, videoSrc, videoAspect, heroViewer, appStoreUrl, betaUrl, instagramPosts, videos, credits } = entry.data;
 const { Content } = await render(entry);
 
 const statusStyles: Record<string, string> = {
@@ -25,6 +25,17 @@ const statusStyles: Record<string, string> = {
 };
 ---
 
+{pageUrl ? (
+  <html lang="en">
+    <head>
+      <meta charset="utf-8" />
+      <title>{title} | See Through Lab</title>
+      <link rel="canonical" href={`https://seethroughlab.com${pageUrl}`} />
+      <meta http-equiv="refresh" content={`0; url=${pageUrl}`} />
+    </head>
+    <body><a href={pageUrl}>{title}</a></body>
+  </html>
+) : (
 <Base title={`${title} | See Through Lab`}>
   <article class="py-12">
     {/* Hero: interactive viewer, else video, else cover image */}
@@ -167,3 +178,4 @@ const statusStyles: Record<string, string> = {
     </div>
   </article>
 </Base>
+)}

@@ -5,9 +5,10 @@ interface Props {
   subtitle: string;
   status: 'active' | 'archived' | 'experiment';
   coverImage: string;
+  pageUrl?: string;
 }
 
-const { title, slug, subtitle, status, coverImage } = Astro.props;
+const { title, slug, subtitle, status, coverImage, pageUrl } = Astro.props;
 
 const statusStyles: Record<string, string> = {
   active: 'border-emerald-800 text-emerald-500',
@@ -16,7 +17,7 @@ const statusStyles: Record<string, string> = {
 };
 ---
 
-<a href={`/research/${slug}`} class="group block">
+<a href={pageUrl || `/research/${slug}`} class="group block">
   {coverImage ? (
     <div class="aspect-video overflow-hidden bg-surface">
       <img

@@ -1,0 +1,399 @@
+---
+import Base from '../layouts/Base.astro';
+
+// The demos: each kit was made by Claude from the prompt shown, word for word. The drums play dry, straight from
+// Xenokit; the keys and bass around them are light accompaniment. Files are in public/xenokit/.
+const demos = [
+  {
+    id: 'derelict',
+    name: 'Derelict',
+    level: 3,
+    prompt:
+      'A warm, dusty kit for slow hip-hop, found on a derelict space station: a round kick whose sub drifts like a failing gravity drive, a fat snare with wires that ring like the hull, soft hats that chirp like old scanners, and toms like hollow cargo pods.',
+    about: '84 BPM, D dorian. Keys on Surge XT, Kontakt and Pigments; bass on ROLI Studio Player.',
+    pads: [
+      ['KICK', 'a round kick whose sub drifts down in pitch; hard hits add a hull-plate clang.'],
+      ['RIM', 'a dull tick when soft, a bright metal knock when hard.'],
+      ['SNARE', 'a fat crack with wires that ring like a hull; soft hits barely set off the wires.'],
+      ['HAT, OPEN HAT', 'soft hats that chirp like old scanners, darker and shorter when played softly.'],
+      ['POD LO, MID, HI', 'hollow cargo-pod toms tuned in D; the metal clank comes in on firm hits.'],
+    ],
+  },
+  {
+    id: 'engine-room',
+    name: 'Engine Room',
+    level: 5,
+    prompt:
+      "Drums from a ship's engine room: a kick like a pressure door sealing, a snare of steam and rivets, hats of ticking gauges, and low toms like struck pipes.",
+    about: '96 BPM, D minor. Keys on Kontakt, Dexed and Surge XT; bass on ROLI Studio Player.',
+    pads: [
+      ['DOOR', 'eased shut, a round, muffled thud; slammed, a deep punch, the steel ringing and the latch bolting.'],
+      ['VALVE', 'a valve handle knocked shut in a thick iron body, a dull tap or a bright clack with a scrape of grit.'],
+      ['STEAM', 'a rivet tick and a puff of steam when soft; hammered rivets and a full blast of steam when hard.'],
+      ['GAUGE', 'a needle ticking in a small brass case; hard hits double-tick and set the case ringing.'],
+      ['LEAK', 'the open hat, a gauge ticking fast over a steam leak.'],
+      ['PIPE LO, MID, HI', 'struck iron pipes: soft is a felt mallet, a dark round bong; hard is a hammer, clangy and bright.'],
+    ],
+  },
+  {
+    id: 'night-stream',
+    name: 'Night Stream',
+    level: 6,
+    prompt:
+      'Wet, living drums from a stream at night: a kick like a stone dropped into deep water, a snare of snapping shrimp, hats of rain and dripping leaves, and toms like frogs calling across the water.',
+    about:
+      'Stereo, built from field recordings (a forest stream, snapping shrimp, melting river ice, frogs; all public domain). 124 BPM, G minor. Keys on EZkeys 2; bass on ROLI Studio Player.',
+    pads: [
+      ['STONE', 'a stone dropped into deep water: a big bubble that rises in pitch, a plip, and on hard hits a splash.'],
+      ['SNAP', 'real snapping shrimp; hard hits flam two to four snaps across the stereo field.'],
+      ['TICK', 'the rim, an ice tick from a melting river, ringing small glassy notes in G.'],
+      ['DRIP', 'the closed hat, a drop off a leaf, landing somewhere new across the stream each time.'],
+      ['RAIN', 'the open hat, a gust shaking a wide shower of drops over the stream.'],
+      ['FROG LO, MID, HI', 'frog calls tuned to G2, D3 and G3: a deep bullfrog, a middle frog and a quick tree frog.'],
+    ],
+  },
+  {
+    id: 'static-bloom',
+    name: 'Static Bloom',
+    level: 8,
+    prompt:
+      'Deep IDM drums: a sub kick that breathes, a snare that tears into static, hats that stutter in pitch, and toms tuned like a broken marimba.',
+    about: '140 BPM in half time, D minor. Keys on Kontakt; bass on ROLI Studio Player.',
+    pads: [
+      ['BREATH', 'a sub kick with grain, then a slow inhale swells back in under the hit.'],
+      ['GLITCH', 'the rim, a ring-modulated tone crushed into a click; harder hits crush harder.'],
+      ['TEAR', 'a hard FM crack that tears, sampled ever more coarsely, ripping into static.'],
+      ['STUTTER', 'a quick ratchet of ticks, each a step up or down in pitch; soft hits tick once or twice.'],
+      ['CASCADE', 'the open hat, a long stutter that falls in pitch and slows, like a buffer running out.'],
+      ['BAR LO, MID, HI', 'broken marimba bars, out of tune with themselves, sagging as they ring over a cracked resonator.'],
+    ],
+  },
+  {
+    id: 'living-planet',
+    name: 'Living Planet',
+    level: 10,
+    prompt:
+      'Drums from a living planet: a kick like a heartbeat under ice, a snare of cracking crystal, hats of insect chatter, and toms like distant whale calls.',
+    about: 'Vast and slow, then teeming with life. 72 BPM, D dorian. Pads on Serum 2 and Surge XT; bass on ROLI Studio Player.',
+    pads: [
+      ['HEART', 'one beat of a huge heart heard through ice, lub-dub, a deep pulse that tightens and sags.'],
+      ['BEETLE', 'the rim, a click beetle snapping, two hollow clicks in a hard shell.'],
+      ['CRYSTAL', 'a crystal splitting, then a cascade of glassy fractures, a little different every hit.'],
+      ['CHITTER', "an insect's chitter, a few fast clicks of a hard wing."],
+      ['SWARM', "the open hat, a cicada's song, a pulsing buzz that speeds up, then gives out."],
+      ['WHALE LO, MI, HI', 'whale calls across a lot of water: a deep moan, a rising question, a young whale\'s whoop.'],
+    ],
+  },
+];
+
+const formats = ['VST3', 'AU', 'CLAP', 'Standalone'];
+---
+
+<Base
+  title="Xenokit | See Through Lab"
+  description="Xenokit is a free drum plugin for kits nobody has heard before. Describe a kit and Claude designs it; Xenokit plays it live."
+  ogImage="/xenokit/screens/living-planet.webp"
+>
+  <article class="xk py-12">
+    {/* Hero */}
+    <section class="grid gap-10 lg:grid-cols-[1fr_minmax(0,30rem)] items-center mb-24">
+      <div>
+        <p class="xk-pixel text-xs tracking-[0.3em] text-[var(--xk-mint)] mb-6">COMING SOON · FREE · MAC AND WINDOWS</p>
+        <h1 class="xk-pixel text-5xl md:text-7xl mb-6 xk-glow">XENOKIT</h1>
+        <p class="text-2xl md:text-3xl font-serif leading-snug mb-6">Drum kits nobody has heard before.</p>
+        <p class="text-lg text-[#aaa] max-w-xl mb-8">
+          Describe the kit you want, a sentence is enough, and Claude designs it, sound by sound. Xenokit then plays it
+          in your music software like any drum instrument, live, with every hit a little different.
+        </p>
+        <ul class="flex flex-wrap gap-2" aria-label="Formats">
+          {formats.map((f) => <li class="xk-chip">{f}</li>)}
+        </ul>
+      </div>
+      <figure class="xk-screen">
+        <img src="/xenokit/screens/living-planet.webp" width="900" height="897" alt="Xenokit's screen with the Living Planet kit loaded: a pixel-art city scene above eight pads named HEART, BEETLE, CRYSTAL, CHITTER, SWARM and three WHALE pads, and the controls below." />
+      </figure>
+    </section>
+
+    {/* Demos */}
+    <section class="mb-24" aria-labelledby="hear">
+      <h2 id="hear" class="xk-pixel text-2xl md:text-3xl mb-3">HEAR IT</h2>
+      <p class="text-[#aaa] max-w-3xl mb-4">
+        Each kit below was made by Claude from the prompt shown, word for word. The drums play dry, straight from
+        Xenokit; keys and bass around them are kept light so you can hear the kit. Switch to <em>drums only</em> to
+        hear the kit alone. The only processing on each mix is a limiter.
+      </p>
+      <p class="text-sm text-text-muted max-w-3xl mb-10">
+        The <span class="text-[var(--xk-mint)]">Xeno level</span> is chosen when a kit is made: 0 is a traditional kit
+        made well, 10 is nothing like a drum.
+      </p>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {demos.map((d) => (
+          <div class="xk-card" id={d.id}>
+            <img class="xk-cover" src={`/xenokit/covers/${d.id}.jpg`} width="720" height="720" loading="lazy" alt={`Cover for ${d.name}`} />
+            <div class="p-5">
+              <div class="flex items-baseline justify-between gap-4 mb-4">
+                <h3 class="xk-pixel text-lg">{d.name.toUpperCase()}</h3>
+                <span class="xk-pixel text-xs text-[var(--xk-mint)] whitespace-nowrap">XENO {d.level}</span>
+              </div>
+              <blockquote class="xk-prompt">{d.prompt}</blockquote>
+              <div class="xk-player" data-full={`/xenokit/audio/${d.id}.mp3`} data-drums={`/xenokit/audio/${d.id}-drums-only.mp3`}>
+                <button type="button" class="xk-play" aria-label={`Play ${d.name}`}><span aria-hidden="true">▶</span></button>
+                <div class="xk-bar" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="xk-fill"></div></div>
+                <span class="xk-time">0:00</span>
+                <div class="xk-mode" role="group" aria-label="What to hear">
+                  <button type="button" data-mode="full" aria-pressed="true">Mix</button>
+                  <button type="button" data-mode="drums" aria-pressed="false">Drums only</button>
+                </div>
+              </div>
+              <p class="text-sm text-text-muted mt-4">{d.about}</p>
+              <details class="xk-details">
+                <summary>The eight pads</summary>
+                <dl>
+                  {d.pads.map(([n, t]) => (
+                    <div><dt class="xk-pixel">{n}</dt><dd>{t}</dd></div>
+                  ))}
+                </dl>
+              </details>
+              <details class="xk-details">
+                <summary>See it in Xenokit</summary>
+                <img src={`/xenokit/screens/${d.id}.webp`} width="900" height="897" loading="lazy" alt={`Xenokit's screen with ${d.name} loaded.`} class="mt-3 w-full" />
+              </details>
+            </div>
+          </div>
+        ))}
+
+        <div class="xk-card" id="kit-alien">
+          <img class="xk-cover xk-alien" src="/xenokit/covers/derelict.jpg" width="720" height="720" loading="lazy" alt="The Derelict cover, shifted in colour" />
+          <div class="p-5">
+            <div class="flex items-baseline justify-between gap-4 mb-4">
+              <h3 class="xk-pixel text-lg">KIT ALIEN SWEEP</h3>
+              <span class="xk-pixel text-xs text-[var(--xk-mint)] whitespace-nowrap">DERELICT, LIVE</span>
+            </div>
+            <p class="text-[#ccc] mb-5">
+              The Derelict clip again, same notes and mix, with one knob moving: KIT ALIEN. It starts clean, rises from
+              bar 5 to full by bar 12, and holds there. Nothing is re-made; this is the plugin bending a kit while it
+              plays.
+            </p>
+            <div class="xk-player" data-full="/xenokit/audio/derelict-alien-sweep.mp3" data-drums="/xenokit/audio/derelict-alien-sweep-drums-only.mp3">
+              <button type="button" class="xk-play" aria-label="Play the KIT ALIEN sweep"><span aria-hidden="true">▶</span></button>
+              <div class="xk-bar" role="slider" tabindex="0" aria-label="Position" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="xk-fill"></div></div>
+              <span class="xk-time">0:00</span>
+              <div class="xk-mode" role="group" aria-label="What to hear">
+                <button type="button" data-mode="full" aria-pressed="true">Mix</button>
+                <button type="button" data-mode="drums" aria-pressed="false">Drums only</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    {/* How it works */}
+    <section class="mb-24" aria-labelledby="how">
+      <h2 id="how" class="xk-pixel text-2xl md:text-3xl mb-10">HOW IT WORKS</h2>
+      <ol class="grid gap-6 md:grid-cols-3 xk-steps">
+        <li>
+          <span class="xk-pixel xk-num">1</span>
+          <h3 class="font-serif text-2xl mb-2">Describe it</h3>
+          <p>
+            Tell Claude the kit you want, in the Claude app or Claude Code, and how strange it should be: its Xeno level,
+            from 0 to 10. Point it at recordings of your own if you like, and it builds from them.
+          </p>
+        </li>
+        <li>
+          <span class="xk-pixel xk-num">2</span>
+          <h3 class="font-serif text-2xl mb-2">Claude designs it</h3>
+          <p>
+            For each of the eight pads Claude writes a short sound program, drawing on physical models, spectral tools,
+            chaos sources, voices and recordings. Claude can't hear, so each pad is rendered at several strengths,
+            measured and drawn as pictures for it to check its own work.
+          </p>
+        </li>
+        <li>
+          <span class="xk-pixel xk-num">3</span>
+          <h3 class="font-serif text-2xl mb-2">Play it</h3>
+          <p>
+            The kit appears in the Xenokit window you have open. Play it from your sequencer, a controller or the keys.
+            Tell Claude what you hear and it changes what you ask; save the kit when you're happy.
+          </p>
+        </li>
+      </ol>
+    </section>
+
+    {/* Features */}
+    <section class="mb-24" aria-labelledby="plugin">
+      <h2 id="plugin" class="xk-pixel text-2xl md:text-3xl mb-10">IN THE PLUGIN</h2>
+      <div class="grid gap-x-10 gap-y-8 md:grid-cols-2 lg:grid-cols-3 xk-features">
+        <div>
+          <h3>Played, not looped</h3>
+          <p>Every pad has several takes and up to four layers for how hard it's hit, so soft notes are a different sound, not a quieter one, and no two hits are the same.</p>
+        </div>
+        <div>
+          <h3>ALIEN and KIT ALIEN</h3>
+          <p>Push one pad, or the whole kit, away from itself with frequency shifting, tuned combs, pitch scatter and ring modulation, without its level jumping.</p>
+        </div>
+        <div>
+          <h3>Live controls</h3>
+          <p>Tune, decay, sweep, tone, body, drive, crush, pan and level on every pad, and two tempo-synced LFOs per pad to move any of them.</p>
+        </div>
+        <div>
+          <h3>Fits any beat</h3>
+          <p>Pads sit on the General MIDI drum notes, so a drum pattern you already have plays any kit. Pads can be stereo and can go to their own outputs for mixing.</p>
+        </div>
+        <div>
+          <h3>Small, shareable kits</h3>
+          <p>A finished kit is a small file you can send to someone else, who plays it without needing Claude.</p>
+        </div>
+        <div>
+          <h3>A screen of its own</h3>
+          <p>A low-resolution pixel screen with a living sci-fi scene above the pads, glitched by every hit, in colours chosen for each kit.</p>
+        </div>
+      </div>
+    </section>
+
+    {/* Safety + requirements */}
+    <section class="mb-24 grid gap-10 md:grid-cols-2" aria-labelledby="needs">
+      <div>
+        <h2 class="xk-pixel text-xl mb-4">WALLED OFF</h2>
+        <p class="text-[#aaa]">
+          The sound programs are code written by an AI and run on your computer, so they run behind the operating
+          system's own wall: on macOS in a sandbox, and on Windows in an AppContainer with no network and no access to
+          your files, capped in memory and stopped if it runs too long.
+        </p>
+      </div>
+      <div>
+        <h2 id="needs" class="xk-pixel text-xl mb-4">WHAT YOU NEED</h2>
+        <ul class="xk-list">
+          <li>macOS 12 or later (Apple silicon or Intel), or 64-bit Windows</li>
+          <li>A host for VST3, AU (Mac) or CLAP, or the standalone app</li>
+          <li>To make kits: the Claude desktop app or Claude Code. The installer sets up the kit-making tools for you.</li>
+          <li>To play kits: nothing else</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="xk-soon mb-8 text-center">
+      <p class="xk-pixel text-2xl md:text-3xl mb-3 xk-glow">COMING SOON</p>
+      <p class="text-[#aaa]">Xenokit will be free, for Mac and Windows.</p>
+    </section>
+  </article>
+</Base>
+
+<style is:global>
+  @font-face {
+    font-family: 'Silkscreen';
+    src: url('/xenokit/fonts/Silkscreen-Regular.ttf') format('truetype');
+    font-display: swap;
+  }
+  .xk {
+    --xk-mint: #bff5d0;
+    --xk-heat: #ff6a3d;
+  }
+  .xk-pixel { font-family: 'Silkscreen', ui-monospace, monospace; letter-spacing: 0.04em; }
+  .xk-glow { text-shadow: 0 0 18px rgb(191 245 208 / 0.35); color: var(--xk-mint); }
+  .xk-chip {
+    font-family: 'Silkscreen', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.08em;
+    border: 1px solid #2a2a2a; border-radius: 999px; padding: 0.3rem 0.8rem; color: #ccc;
+  }
+  .xk-screen img { width: 100%; height: auto; image-rendering: pixelated; border: 1px solid #222; box-shadow: 0 0 60px rgb(191 245 208 / 0.08); }
+  .xk-card { background: #0b0b0b; border: 1px solid #1d1d1d; overflow: hidden; }
+  .xk-cover { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+  .xk-alien { filter: hue-rotate(150deg) saturate(1.6) contrast(1.1); }
+  .xk-prompt { font-family: Georgia, serif; font-size: 0.98rem; line-height: 1.55; color: #ddd; border-left: 2px solid var(--xk-mint); padding-left: 1rem; margin: 0 0 1.25rem; }
+  .xk-prompt::before { content: 'PROMPT'; display: block; font-family: 'Silkscreen', monospace; font-size: 0.65rem; letter-spacing: 0.2em; color: #777; margin-bottom: 0.35rem; }
+  .xk-player { display: grid; grid-template-columns: auto 1fr auto; grid-template-areas: 'play bar time' 'mode mode mode'; gap: 0.6rem 0.8rem; align-items: center; }
+  .xk-play { grid-area: play; width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 1px solid var(--xk-mint); color: var(--xk-mint); display: grid; place-items: center; cursor: pointer; font-size: 0.9rem; }
+  .xk-play:hover, .xk-play[aria-pressed='true'] { background: var(--xk-mint); color: #000; }
+  .xk-bar { grid-area: bar; height: 0.5rem; background: #1c1c1c; cursor: pointer; position: relative; }
+  .xk-bar:focus-visible { outline: 1px solid var(--xk-mint); outline-offset: 3px; }
+  .xk-fill { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--xk-mint); }
+  .xk-time { grid-area: time; font-family: 'Silkscreen', monospace; font-size: 0.75rem; color: #888; min-width: 2.6rem; text-align: right; }
+  .xk-mode { grid-area: mode; display: flex; gap: 0.4rem; }
+  .xk-mode button { font-family: 'Silkscreen', monospace; font-size: 0.7rem; letter-spacing: 0.08em; padding: 0.3rem 0.75rem; border: 1px solid #2a2a2a; color: #888; cursor: pointer; }
+  .xk-mode button[aria-pressed='true'] { border-color: var(--xk-mint); color: var(--xk-mint); }
+  .xk-details { margin-top: 1rem; border-top: 1px solid #1d1d1d; padding-top: 0.75rem; }
+  .xk-details summary { cursor: pointer; font-size: 0.85rem; color: #aaa; text-transform: uppercase; letter-spacing: 0.12em; }
+  .xk-details summary:hover { color: #fff; }
+  .xk-details dl { margin-top: 0.75rem; display: grid; gap: 0.5rem; }
+  .xk-details dl div { display: grid; grid-template-columns: 7.5rem 1fr; gap: 0.75rem; font-size: 0.875rem; }
+  .xk-details dt { color: var(--xk-mint); font-size: 0.7rem; padding-top: 0.2rem; }
+  .xk-details dd { color: #aaa; }
+  .xk-details img { image-rendering: pixelated; }
+  .xk-steps li { border-top: 1px solid #2a2a2a; padding-top: 1.25rem; color: #aaa; }
+  .xk-steps h3 { color: #fff; }
+  .xk-num { display: block; color: var(--xk-mint); font-size: 1.5rem; margin-bottom: 0.5rem; }
+  .xk-features h3 { font-family: 'Silkscreen', monospace; font-size: 0.85rem; letter-spacing: 0.08em; color: var(--xk-mint); margin-bottom: 0.4rem; }
+  .xk-features p { color: #aaa; }
+  .xk-list li { color: #aaa; padding-left: 1.1rem; position: relative; margin-bottom: 0.5rem; }
+  .xk-list li::before { content: '■'; position: absolute; left: 0; color: var(--xk-mint); font-size: 0.55rem; top: 0.45rem; }
+  .xk-soon { border-top: 1px solid #1d1d1d; padding-top: 4rem; }
+  @media (max-width: 480px) { .xk-details dl div { grid-template-columns: 1fr; gap: 0.1rem; } }
+</style>
+
+<script>
+  // One shared audio element: only one clip plays at a time. Switching Mix / Drums only keeps the position.
+  const audio = new Audio();
+  audio.preload = 'none';
+  let current: HTMLElement | null = null;
+  let pending: { time?: number; frac?: number } | null = null; // applied once the new file's length is known
+
+  const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, '0')}`;
+  const fileFor = (p: HTMLElement) => new URL(p.dataset.mode === 'drums' ? p.dataset.drums! : p.dataset.full!, location.href).href;
+  const setPlaying = (p: HTMLElement, on: boolean) => {
+    const b = p.querySelector<HTMLButtonElement>('.xk-play')!;
+    b.setAttribute('aria-pressed', String(on));
+    b.querySelector('span')!.textContent = on ? '❚❚' : '▶';
+  };
+  const show = (p: HTMLElement, t: number, d: number) => {
+    const pct = d ? Math.min(100, (t / d) * 100) : 0;
+    p.querySelector<HTMLElement>('.xk-fill')!.style.width = `${pct}%`;
+    p.querySelector('.xk-bar')!.setAttribute('aria-valuenow', String(Math.round(pct)));
+    p.querySelector('.xk-time')!.textContent = fmt(t);
+  };
+  const applyPending = () => {
+    if (!pending || !audio.duration) return;
+    audio.currentTime = pending.time ?? (pending.frac ?? 0) * audio.duration;
+    pending = null;
+  };
+  audio.addEventListener('loadedmetadata', applyPending);
+
+  // Play player p from `at` (seconds) or `frac` (0..1 of its length).
+  function play(p: HTMLElement, at?: { time?: number; frac?: number }) {
+    if (current && current !== p) { setPlaying(current, false); show(current, 0, 1); }
+    current = p;
+    const want = fileFor(p);
+    if (audio.src !== want) audio.src = want;
+    if (at) { pending = at; if (audio.readyState >= 1) applyPending(); }
+    setPlaying(p, true);
+    audio.play().catch(() => setPlaying(p, false));
+  }
+
+  document.querySelectorAll<HTMLElement>('.xk-player').forEach((p) => {
+    p.dataset.mode = 'full';
+    p.querySelector('.xk-play')!.addEventListener('click', () => {
+      if (current === p && !audio.paused) { audio.pause(); setPlaying(p, false); }
+      else play(p, current === p ? { time: audio.currentTime } : { time: 0 });
+    });
+    const bar = p.querySelector<HTMLElement>('.xk-bar')!;
+    bar.addEventListener('click', (e) => {
+      const r = bar.getBoundingClientRect();
+      play(p, { frac: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) });
+    });
+    bar.addEventListener('keydown', (e) => {
+      if (current !== p || !audio.duration) return;
+      if (e.key === 'ArrowRight') audio.currentTime = Math.min(audio.duration, audio.currentTime + 5);
+      if (e.key === 'ArrowLeft') audio.currentTime = Math.max(0, audio.currentTime - 5);
+    });
+    p.querySelectorAll<HTMLButtonElement>('.xk-mode button').forEach((b) => b.addEventListener('click', () => {
+      if (p.dataset.mode === b.dataset.mode) return;
+      p.dataset.mode = b.dataset.mode;
+      p.querySelectorAll('.xk-mode button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+      if (current === p && !audio.paused) play(p, { time: audio.currentTime });
+      else if (current === p) { const t = audio.currentTime; audio.src = fileFor(p); pending = { time: t }; }
+    }));
+  });
+
+  audio.addEventListener('timeupdate', () => current && show(current, audio.currentTime, audio.duration));
+  audio.addEventListener('ended', () => { if (current) { setPlaying(current, false); show(current, 0, 1); current = null; } });
+</script>

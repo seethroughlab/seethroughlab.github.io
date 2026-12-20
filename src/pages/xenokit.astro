@@ -114,7 +114,18 @@ const formats = ['VST3', 'AU', 'CLAP', 'Standalone'];
         </ul>
       </div>
       <figure class="xk-screen">
-        <img src="/xenokit/screens/living-planet.webp" width="900" height="897" alt="Xenokit's screen with the Living Planet kit loaded: a pixel-art city scene above eight pads named HEART, BEETLE, CRYSTAL, CHITTER, SWARM and three WHALE pads, and the controls below." />
+        <video id="xk-hero" autoplay muted loop playsinline preload="auto" width="900" height="896"
+          poster="/xenokit/hero/xenokit-hero-poster.webp"
+          aria-label="Xenokit's screen playing the Living Planet kit: each hit glitches the pixel-art city scene above the eight pads, and the KIT ALIEN control rises and falls.">
+          <source src="/xenokit/hero/xenokit-hero.webm" type="video/webm" />
+          <source src="/xenokit/hero/xenokit-hero.mp4" type="video/mp4" />
+        </video>
+        <script is:inline>
+          (() => {
+            const v = document.getElementById('xk-hero');
+            if (v && matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
+          })();
+        </script>
       </figure>
     </section>
 
@@ -314,7 +325,7 @@ const formats = ['VST3', 'AU', 'CLAP', 'Standalone'];
     font-family: 'Silkscreen', ui-monospace, monospace; font-size: 0.75rem; letter-spacing: 0.08em;
     border: 1px solid #2a2a2a; border-radius: 999px; padding: 0.3rem 0.8rem; color: #ccc;
   }
-  .xk-screen img { width: 100%; height: auto; image-rendering: pixelated; border: 1px solid #222; box-shadow: 0 0 60px rgb(191 245 208 / 0.08); }
+  .xk-screen img, .xk-screen video { display: block; width: 100%; height: auto; image-rendering: pixelated; border: 1px solid #222; box-shadow: 0 0 60px rgb(191 245 208 / 0.08); }
   .xk-card { background: #0b0b0b; border: 1px solid #1d1d1d; overflow: hidden; }
   .xk-cover { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
   .xk-alien { filter: hue-rotate(150deg) saturate(1.6) contrast(1.1); }

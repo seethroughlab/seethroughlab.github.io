@@ -19,7 +19,7 @@ const sections = [
   <article class="xk xkm py-12">
     <p class="xk-pixel text-xs tracking-[0.3em] mb-4"><a href="/xenokit" class="text-[var(--xk-mint)] hover:underline">&larr; XENOKIT</a></p>
     <h1 class="xk-pixel text-4xl md:text-5xl mb-4 xk-glow">MANUAL</h1>
-    <p class="text-lg text-[#aaa] max-w-2xl mb-10">Xenokit 0.9 beta. Everything you need to install it, make a kit with Claude, and play it.</p>
+    <p class="text-lg text-[#aaa] max-w-2xl mb-10">For the Xenokit 0.9 beta, coming soon: everything you need to install it, make a kit with Claude, and play it.</p>
 
     <div class="grid gap-12 lg:grid-cols-[14rem_1fr]">
       <nav class="xkm-toc" aria-label="Contents">
@@ -38,9 +38,10 @@ const sections = [
             <em>Customize</em> to leave any part out.</p>
           <p><strong>Windows:</strong> run the setup program. It puts the VST3 in Common Files\VST3, the CLAP in Common
             Files\CLAP, the app and the kit-making server in Program Files\Xenokit with Start menu shortcuts, and the
-            kits in ProgramData\Xenokit\Kits.</p>
-          <p>Then rescan plugins in your DAW if it doesn't find Xenokit by itself. It's an instrument, made by
-            seethroughlab.</p>
+            kits in ProgramData\Xenokit\Kits. The 0.9 beta's installer isn't code-signed yet, so Windows may say it protected
+            your PC: click <em>More info</em>, then <em>Run anyway</em>.</p>
+          <p>Then rescan plugins in your DAW if it doesn't find Xenokit by itself. It's an instrument, made by See
+            Through Lab.</p>
           <p>At the end, if you kept <em>Kit-making with Claude</em>, the installer gets it ready: it downloads a private copy of Python and the packages
             the server needs, about 70 MB, into your user folder. If you're offline it does that the first time you
             make a kit instead, which takes about half a minute.</p>
@@ -102,11 +103,11 @@ const sections = [
             <div><dt>TUNE</dt><dd>Pitch, up or down 24 semitones.</dd></div>
             <div><dt>DECAY</dt><dd>How long the pad rings, from a quarter to four times as long.</dd></div>
             <div><dt>SWEEP</dt><dd>How far its pitch moves, if it moves (a kick's drop, a tom's bend). It acts only on
-              pads built from Xenokit's own drum voices; on pads Claude renders, which includes every kit that comes
-              with Xenokit, it does nothing.</dd></div>
+              pads built from Xenokit's own drum voices, so on pads Claude renders, which includes every kit that comes
+              with Xenokit, it's dimmed.</dd></div>
             <div><dt>TONE</dt><dd>Darker to the left, thinner and brighter to the right.</dd></div>
-            <div><dt>BODY</dt><dd>Less or more of the pad's body against its attack. Like SWEEP, it needs a pad built
-              from several voices, so on rendered pads it does nothing.</dd></div>
+            <div><dt>BODY</dt><dd>Less or more of the pad's body against its attack. It needs a pad built from several
+              voices, so on rendered pads it's dimmed too.</dd></div>
             <div><dt>DRIVE</dt><dd>Saturation.</dd></div>
             <div><dt>CRUSH</dt><dd>Fewer bits and a lower sample rate.</dd></div>
             <div><dt>PAN, LEVEL</dt><dd>Where it sits, and how loud.</dd></div>
@@ -161,7 +162,7 @@ const sections = [
           <h2>What the sound programs can do</h2>
           <p>Each pad's sound comes from a short program Claude writes, and it runs on your computer, so it runs behind
             the operating system's own wall. On a Mac it runs in a sandbox with no network that can write only to its
-            own folder and the temporary folder. On Windows it runs in an AppContainer with no network and no access to
+            own folder and the temporary folder; if that sandbox can't start, nothing runs. On Windows it runs in an AppContainer with no network and no access to
             your files, inside a job that limits its memory to 2 GB and stops it when it's done. The programs run only
             while Claude makes a kit; playing a kit runs none.</p>
         </section>
